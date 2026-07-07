@@ -1,0 +1,292 @@
+/* ===========================
+   FEATURE SECTION
+=========================== */
+
+.feature-section{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 15% 25%, rgba(37,99,235,0.18), transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(124,58,237,0.15), transparent 55%),
+        linear-gradient(135deg,#e0e9ff 0%,#c7d9ff 50%,#b8ccff 100%);
+    padding:20px 35px;
+}
+
+/* ===========================
+   SLIDER CONTAINER
+=========================== */
+
+.slider-container{
+    width:100%;
+    max-width:680px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+/* ===========================
+   SLIDES
+=========================== */
+
+.slide{
+    display:none;
+    width:100%;
+    opacity:0;
+    transform:translateX(30px);
+}
+
+.slide.active{
+    display:block;
+    animation:fadeSlide .6s ease forwards;
+}
+
+@keyframes fadeSlide{
+
+    from{
+        opacity:0;
+        transform:translateX(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+
+}
+
+/* ===========================
+   FEATURE TAG
+=========================== */
+
+.feature-tag{
+
+    display:inline-block;
+    padding:6px 16px;
+
+    background:#e8f1ff;
+    color:#0057ff;
+
+    border-radius:30px;
+
+    font-size:13px;
+    font-weight:600;
+
+    letter-spacing:.8px;
+
+    margin-bottom:20px;
+}
+
+/* ===========================
+   IMAGE
+=========================== */
+
+.feature-img{
+
+    width:420px;
+    max-width:100%;
+    height:290px;
+
+    object-fit:contain;
+
+    animation:float 4s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+.slide h2{
+
+    font-size:34px;
+    font-weight:700;
+
+    color:#222;
+
+    margin-top:10px;
+    margin-bottom:12px;
+
+}
+
+/* ===========================
+   DESCRIPTION
+=========================== */
+
+.slide p{
+
+    width:78%;
+    margin:auto;
+
+    color:#666;
+
+    font-size:17px;
+
+    line-height:1.7;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+.slider-footer{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin-top:25px;
+
+}
+
+/* ===========================
+   MIDDLE
+=========================== */
+
+.middle-controls{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+/* ===========================
+   COUNTER
+=========================== */
+
+.slide-count{
+
+    font-size:15px;
+
+    font-weight:600;
+
+    color:#666;
+
+    letter-spacing:1px;
+
+}
+
+/* ===========================
+   DOTS
+=========================== */
+
+.dots{
+
+    display:flex;
+
+    gap:12px;
+
+}
+
+.dot{
+
+    width:10px;
+    height:10px;
+
+    border-radius:50%;
+
+    background:#d8d8d8;
+
+    cursor:pointer;
+
+    transition:all .35s ease;
+
+}
+
+.dot:hover{
+
+    transform:scale(1.15);
+
+}
+
+.dot.active{
+
+    width:28px;
+
+    border-radius:30px;
+
+    background:#2563eb;
+
+}
+
+
+
+/* /============================
+   RESPONSIVE
+=========================== */ 
+
+@media(max-width:1200px){
+
+    .feature-img{
+
+        width:350px;
+        height:250px;
+
+    }
+
+    .slide h2{
+
+        font-size:30px;
+
+    }
+
+    .slide p{
+
+        width:90%;
+        font-size:16px;
+
+    }
+
+}
+
+@media(max-width:992px){
+
+    .feature-section{
+
+        display:none;
+
+    }
+
+}
+
+.left-div {
+    background-color: #ffffff;
+}
+
+.sign-form {
+    background-color: white;
+}
+
+.top-right {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 14px;
+    color: #444;
+    z-index: 2;
+}

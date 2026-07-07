@@ -1,0 +1,133 @@
+<% layout("/layout/boilerplate") %>
+<div class="container-fluid p-0">
+    <div class="row vh-100 g-0">
+
+        <!-- Left Side -->
+        <div class="col-md-4">
+            <img src="/images/signup.jpg"
+                 class="img-fluid w-100 h-100"
+                 style="object-fit: cover;"
+                 alt="Signup">
+        </div>
+
+        <!-- Right Side -->
+        <div class="col-md-8 position-relative">
+            <!-- Form -->
+            <div class="d-flex justify-content-center align-items-center h-100">
+
+                <div class="sign-form">
+
+                    <h2 class="text-center mb-2">Create Account</h2>
+
+                    <p class="text-muted text-center info">
+                        Join AI Tokenizer to accurately estimate AI token usage,
+                        optimize prompts, and manage your API costs with ease.
+                    </p>
+
+                    <form action="/signup" method="POST" class="needs-validation" novalidate>
+
+                        <div class="mb-2">
+                            <label class="form-label heading">Username</label>
+                            <input
+                                placeholder="Enter your username"
+                                type="text"
+                                class="form-control"
+                                name="username"
+                                required>
+
+                            <div class="valid-feedback">
+                                Username looks good
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label heading">Email</label>
+                            <input
+                                placeholder="Enter your email"
+                                type="email"
+                                class="form-control"
+                                name="email"
+                                required>
+
+                            <div class="valid-feedback">
+                                Email looks good
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label heading">Password</label>
+                            <input
+                                placeholder="Enter your password"
+                                type="password"
+                                class="form-control"
+                                name="password"
+                                required>
+
+                            <div class="valid-feedback">
+                                Password looks good
+                            </div>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input
+                                type="checkbox"
+                                class="form-check-input"
+                                id="terms"
+                                required>
+
+                            <label class="form-check-label info" for="terms">
+                                I agree to the
+                                <a href="/terms">Terms & Conditions</a>
+                                and
+                                <a href="/privacy">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <div class="button-group">
+
+                            <button class="w-75 signupbutton mt-1">
+                                Sign Up
+                            </button>
+
+                            <div class="d-flex align-items-center w-75">
+                                <hr class="flex-grow-1">
+                                <span class="mx-3 text-muted">OR</span>
+                                <hr class="flex-grow-1">
+                            </div>
+
+                            <button
+                                type="button"
+                                class="w-75 clickbutton mt-1"
+                                onclick="window.location.href='/auth/google'">
+
+                                <img src="/images/google.png" class="icon me-2">
+                                Continue with Google
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="w-75 clickbutton mt-2"
+                                onclick="window.location.href='/auth/microsoft'">
+
+                                <img src="/images/microsoft.png" class="icon me-2">
+                                Continue with Microsoft
+
+                            </button>
+                            <div class="top-right mt-1 login-link">
+                                <span>Already have an account?</span>
+                                <a href="/login" class="login-btn">Login</a>
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

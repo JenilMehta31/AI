@@ -1,0 +1,166 @@
+<% layout("/layout/boilerplate") %>
+
+<div class="container" style="max-width: 780px; padding-top: 36px; padding-bottom: 60px;">
+
+    <!-- Section Label -->
+    <div class="tm-section-label">Prompt Instrumentation</div>
+
+    <!-- Page Header -->
+    <div class="tm-page-header">
+        <div>
+            <h1 class="tm-page-title">Token Gauge</h1>
+            <p class="tm-page-subtitle">Paste a prompt, read the meter, <em>trim</em> the fat.</p>
+        </div>
+    </div>
+
+    <!-- Token Stats Panel -->
+    <div class="tm-panel">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+            <!-- Big Token Counter -->
+            <div>
+                <div class="tm-token-count" id="tokenCounter" style="font-size: 42px;">0</div>
+                <div class="tm-token-label" style="margin-top: 4px;">Estimated Tokens — Variant A</div>
+            </div>
+            <!-- Inline Stats -->
+            <div class="tm-inline-stats">
+                <div class="tm-inline-stat">
+                    <div class="tm-inline-stat-value" id="charCount">0</div>
+                    <div class="tm-inline-stat-label">Characters</div>
+                </div>
+                <div class="tm-inline-stat">
+                    <div class="tm-inline-stat-value" id="wordCount">0</div>
+                    <div class="tm-inline-stat-label">Words</div>
+                </div>
+                <div class="tm-inline-stat">
+                    <div class="tm-inline-stat-value" id="costDisplay">$0.0000</div>
+                    <div class="tm-inline-stat-label">Est. Cost</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Token Ruler -->
+    <div class="tm-panel">
+        <div class="tm-panel-title" style="margin-bottom: 14px;">Token Ruler</div>
+        <div class="tm-ruler">
+            <div class="tm-ruler-fill" id="tokenRulerFill" style="width: 0%;"></div>
+        </div>
+        <div class="tm-ruler-labels">
+            <span id="rulerStart">0</span>
+            <span id="rulerMid">0</span>
+            <span id="rulerEnd">0 tokens</span>
+        </div>
+    </div>
+
+    <!-- Prompt Input Panel -->
+    <div class="tm-panel">
+        <form action="/prompts" method="POST" id="promptForm">
+
+            <!-- Variant Tabs -->
+            <div class="tm-variant-tabs">
+                <div class="tm-variant-tab active">A</div>
+                <div class="tm-variant-tab" style="opacity: 0.5; cursor: default;">+</div>
+            </div>
+
+            <!-- Textarea -->
+            <div class="tm-form-group" style="margin-bottom: 16px;">
+                <textarea class="tm-textarea" name="content" id="promptContent" rows="8" required
+                    placeholder="Paste or type your prompt here..."></textarea>
+            </div>
+
+            <!-- Title -->
+            <div class="tm-form-group">
+                <label class="tm-label">Title</label>
+                <input type="text" class="tm-input" name="title" placeholder="e.g. Blog outline generator" required>
+            </div>
+
+            <!-- Category -->
+            <div class="tm-form-group">
+                <label class="tm-label">Category</label>
+                <div class="tm-category-pills">
+                    <label class="tm-category-pill active">
+                        <input type="radio" name="category" value="general" checked> General
+                    </label>
+                    <label class="tm-category-pill">
+                        <input type="radio" name="category" value="coding"> Coding
+                    </label>
+                    <label class="tm-category-pill">
+                        <input type="radio" name="category" value="writing"> Writing
+                    </label>
+                    <label class="tm-category-pill">
+                        <input type="radio" name="category" value="analysis"> Analysis
+                    </label>
+                    <label class="tm-category-pill">
+                        <input type="radio" name="category" value="creative"> Creative
+                    </label>
+                    <label class="tm-category-pill">
+                        <input type="radio" name="category" value="other"> Other
+                    </label>
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <button type="submit" class="tm-btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
+                <i class="fas fa-save"></i> Save Prompt
+            </button>
+        </form>
+    </div>
+
+    <!-- Pricing Panel -->
+    <div class="tm-cost-panel">
+        <div class="tm-cost-title" style="margin-bottom: 12px;">Pricing (Edit to Match Current Rates)</div>
+
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px;">
+            <div>
+                <div class="tm-label" style="margin-bottom: 4px;">Model Label</div>
+                <select class="tm-select" id="modelSelect" style="max-width: 180px;">
+                    <% modelRates.forEach(m => { %>
+                        <option value="<%= m.ratePerMillion %>"><%= m.label %></option>
+                    <% }) %>
+                </select>
+            </div>
+            <div>
+                <div class="tm-label" style="margin-bottom: 4px;">$ Per 1M Input Tokens</div>
+                <input type="number" step="0.01" class="tm-input" id="rateInput" style="max-width: 140px;" value="<%= modelRates[0].ratePerMillion %>">
+            </div>
+        </div>
+
+        <p class="tm-cost-note" style="margin-top: 8px;">Rates change often — this is a placeholder you control, not a live price feed.</p>
+
+        <hr class="tm-cost-divider">
+
+        <div class="tm-scale-row">
+            <div class="tm-scale-inputs">
+                <span class="tm-scale-label">At scale:</span>
+                <input type="number" class="tm-input" id="scaleInput" style="max-width: 120px;" value="10000">
+                <span class="tm-scale-label">requests/day</span>
+            </div>
+            <span class="tm-scale-cost" id="scaleCostDisplay">$0.00/day</span>
+        </div>
+    </div>
+
+    <!-- Analyze / Efficiency Suggestions -->
+    <div class="tm-panel">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+            <span class="tm-panel-title">Efficiency Suggestions</span>
+            <button type="button" class="tm-analyze-btn" id="analyzeBtn">
+                <i class="fas fa-wand-magic-sparkles"></i> Analyze
+            </button>
+        </div>
+        <div id="suggestionsBox">
+            <div style="padding: 10px 14px; background: var(--bg-card-alt); border-left: 3px solid var(--accent-green); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-size: 14px; color: var(--text-primary);">No obvious inefficiencies detected</span>
+                <i class="fas fa-check" style="color: var(--accent-green);"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <p class="tm-disclaimer">
+        Token counts are an approximation using word/subword chunking — not the exact tokenizer of any specific model — meant for relative comparison, not billing precision.
+    </p>
+</div>
+
+<script src="/js/promptsUI.js"></script>
+<script src="/js/tokenCounter.js"></script>
+<script src="/js/analyze.js"></script>

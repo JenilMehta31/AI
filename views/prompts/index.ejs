@@ -1,0 +1,103 @@
+<% layout("/layout/boilerplate") %>
+
+<div class="container" style="max-width: 1100px; padding-top: 36px; padding-bottom: 60px;">
+
+    <!-- Section Label -->
+    <div class="tm-section-label">Prompt Dashboard</div>
+
+    <!-- Page Header -->
+    <div class="tm-page-header">
+        <div>
+            <h1 class="tm-page-title">Your Prompts</h1>
+            <p class="tm-page-subtitle">Manage and optimize your AI prompt library</p>
+        </div>
+        <a href="/prompts/new" class="tm-btn-primary">
+            <i class="fas fa-plus"></i> New Prompt
+        </a>
+    </div>
+
+    <!-- Stats Banner -->
+    <div class="tm-stats-grid">
+        <div class="tm-stat-card">
+            <div class="tm-stat-icon blue"><i class="fas fa-file-lines"></i></div>
+            <div class="tm-stat-value"><%= prompts.length %></div>
+            <div class="tm-stat-label">Total Prompts</div>
+        </div>
+        <div class="tm-stat-card">
+            <div class="tm-stat-icon violet"><i class="fas fa-coins"></i></div>
+            <div class="tm-stat-value"><%= prompts.reduce((s, p) => s + p.currentTokenCount, 0).toLocaleString() %></div>
+            <div class="tm-stat-label">Total Tokens</div>
+        </div>
+        <div class="tm-stat-card">
+            <div class="tm-stat-icon emerald"><i class="fas fa-chart-line"></i></div>
+            <div class="tm-stat-value"><%= prompts.length ? Math.round(prompts.reduce((s, p) => s + p.currentTokenCount, 0) / prompts.length).toLocaleString() : 0 %></div>
+            <div class="tm-stat-label">Avg Tokens / Prompt</div>
+        </div>
+    </div>
+
+    <% if (prompts.length === 0) { %>
+        <!-- Empty State -->
+        <div class="tm-empty-state">
+            <div class="tm-empty-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+            <h3 class="tm-empty-title">No prompts yet</h3>
+            <p class="tm-empty-text">Create your first prompt to start tracking tokens and estimating costs.</p>
+            <a href="/prompts/new" class="tm-btn-primary">
+                <i class="fas fa-plus"></i> Create First Prompt
+            </a>
+        </div>
+    <% } else { %>
+        <!-- Search & Filter -->
+        <div class="tm-search-bar">
+            <div class="tm-search-input-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" class="tm-search-input" id="promptSearch" placeholder="Search prompts...">
+            </div>
+            <select class="tm-sort-select" id="promptSort">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="tokens-desc">Most tokens</option>
+                <option value="tokens-asc">Least tokens</option>
+                <option value="alpha">A → Z</option>
+            </select>
+        </div>
+
+        <!-- Prompt Cards Grid -->
+        <div class="tm-cards-grid">
+            <% prompts.forEach(prompt => { %>
+                <a href="/prompts/<%= prompt._id %>"
+                   class="tm-prompt-card"
+                   data-title="<%= prompt.title %>"
+                   data-excerpt="<%= prompt.currentContent.slice(0, 120) %>"
+                   data-tokens="<%= prompt.currentTokenCount %>"
+                   data-date="<%= prompt.updatedAt %>">
+
+                    <div class="tm-card-header">
+                        <h3 class="tm-card-title"><%= prompt.title %></h3>
+                        <% if (prompt.category && prompt.category !== 'general') { %>
+                            <span class="tm-card-category <%= prompt.category %>"><%= prompt.category %></span>
+                        <% } %>
+                    </div>
+
+                    <p class="tm-card-excerpt"><%= prompt.currentContent.slice(0, 120) %><%= prompt.currentContent.length > 120 ? "..." : "" %></p>
+
+                    <div class="tm-card-footer">
+                        <span class="tm-token-badge">
+                            <i class="fas fa-coins"></i>
+                            <%= prompt.currentTokenCount.toLocaleString() %> tokens
+                        </span>
+                        <span class="tm-card-date" data-relative-time="<%= prompt.updatedAt %>">
+                            <%= new Date(prompt.updatedAt).toLocaleDateString() %>
+                        </span>
+                    </div>
+
+                    <% const maxTokens = prompts.reduce((m, p) => Math.max(m, p.currentTokenCount), 1); %>
+                    <div class="tm-token-mini-bar">
+                        <div class="tm-token-mini-bar-fill" style="width: <%= Math.round(prompt.currentTokenCount / maxTokens * 100) %>%"></div>
+                    </div>
+                </a>
+            <% }) %>
+        </div>
+    <% } %>
+</div>
+
+<script src="/js/promptsUI.js"></script>

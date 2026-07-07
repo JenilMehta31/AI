@@ -1,0 +1,296 @@
+<% layout("/layout/boilerplate") %>
+<div class="container-fluid p-0">
+    <div class="row vh-100 g-0">
+        <!-- Left Side -->
+        <div class="col-md-7 position-relative left-div">
+
+    <!-- Top Right -->
+
+    <div class="top-right">
+
+        <span>Don't have an account?</span>
+
+        <a href="/signup" class="login-btn">
+            Sign Up
+        </a>
+
+    </div>
+
+    <div class="d-flex justify-content-center align-items-center h-100">
+
+        <div class="sign-form">
+            <% if (typeof error !== "undefined" && error.length > 0) { %>
+    <div class="alert alert-danger py-2 px-3 mb-3" style="font-size: 14px;">
+        <%= error %>
+    </div>
+<% } %>
+
+            <h2 class="text-center mb-2">Login</h2>
+
+            <p class="text-muted text-center info">
+                Welcome back! Log in to continue optimizing prompts,
+                tracking token usage and estimating AI API costs.
+            </p>
+
+            <form
+                action="/login"
+                method="POST"
+                class="needs-validation"
+                novalidate>
+
+                <!-- Email -->
+
+                <div class="mb-3">
+
+                    <label class="form-label heading">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        class="form-control"
+                        name="email"
+                        placeholder="Enter your email"
+                        required>
+
+                    <div class="valid-feedback">
+
+                        Looks good!
+
+                    </div>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="mb-3">
+
+                    <label class="form-label heading">
+
+                        Password
+
+                    </label>
+
+                    <input
+                        type="password"
+                        class="form-control"
+                        name="password"
+                        placeholder="Enter your password"
+                        required>
+
+                    <div class="valid-feedback">
+
+                        Looks good!
+
+                    </div>
+
+                </div>
+
+                <!-- Remember -->
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <div class="form-check">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="remember">
+
+                        <label
+                            class="form-check-label"
+                            for="remember">
+
+                            Remember me
+
+                        </label>
+
+                    </div>
+
+                    <a href="/forgot-password" class="forgot-link">
+
+                        Forgot Password?
+
+                    </a>
+
+                </div>
+
+                <!-- Buttons -->
+
+                <div class="button-group">
+
+                    <button
+                        type="submit"
+                        class="w-75 signupbutton">
+
+                        Login
+
+                    </button>
+
+                    <div class="d-flex align-items-center w-75 my-3">
+
+                        <hr class="flex-grow-1">
+
+                        <span class="mx-3 text-muted">
+
+                            OR
+
+                        </span>
+
+                        <hr class="flex-grow-1">
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="w-75 clickbutton"
+                        onclick="window.location.href='/auth/google'">
+
+                        <img
+                            src="/images/google.png"
+                            class="icon me-2">
+
+                        Continue with Google
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="w-75 clickbutton mt-2"
+                        onclick="window.location.href='/auth/microsoft'">
+
+                        <img
+                            src="/images/microsoft.png"
+                            class="icon me-2">
+
+                        Continue with Microsoft
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- Right Side -->
+        <!-- Right Side -->
+<div class="col-md-5 feature-section">
+
+    <div class="slider-container">
+
+        <!-- Slide 1 -->
+        <div class="slide active">
+
+            <span class="feature-tag">FEATURE 01</span>
+
+            <img src="/images/features/token.jpg" class="feature-img">
+
+            <h2>AI Token Calculator</h2>
+
+            <p>
+                Instantly calculate GPT, Claude, Gemini and other AI model
+                token usage before sending prompts.
+            </p>
+
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+
+            <span class="feature-tag">FEATURE 02</span>
+
+            <img src="/images/features/compare.jpg" class="feature-img">
+
+            <h2>Compare AI Models</h2>
+
+            <p>
+                Compare GPT, Claude, Gemini and Microsoft AI
+                models with one click.
+            </p>
+
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+
+            <span class="feature-tag">FEATURE 03</span>
+
+            <img src="/images/features/cost.jpg" class="feature-img">
+
+            <h2>API Cost Estimation</h2>
+
+            <p>
+                Estimate API costs before sending requests and
+                avoid unexpected billing.
+            </p>
+
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+
+            <span class="feature-tag">FEATURE 04</span>
+
+            <img src="/images/features/analytics.jpg" class="feature-img">
+
+            <h2>Usage Analytics</h2>
+
+            <p>
+                Monitor token consumption using detailed
+                charts and historical reports.
+            </p>
+
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide">
+
+            <span class="feature-tag">FEATURE 05</span>
+
+            <img src="/images/features/secure.jpg" class="feature-img">
+
+            <h2>Secure Authentication</h2>
+
+            <p>
+                Securely sign in using Google or Microsoft with encrypted authentication and seamless account access.
+            </p>
+
+        </div>
+
+        <!-- Footer -->
+
+        <div class="slider-footer">
+
+    <div class="middle-controls">
+
+        <div class="slide-count">
+            <span id="currentSlide">01</span>
+            <span>/</span>
+            <span>05</span>
+        </div>
+
+        <div class="dots">
+
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+            <span class="dot" data-index="3"></span>
+            <span class="dot" data-index="4"></span>
+
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+    </div>
+</div>

@@ -1,0 +1,12 @@
+<% layout("/layout/boilerplate") %>
+
+<div class="container" style="max-width: 600px; padding-top: 80px; text-align: center;">
+    <div class="tm-empty-icon" style="margin-bottom: 20px;">
+        <i class="fas fa-exclamation-triangle" style="color: var(--accent-orange);"></i>
+    </div>
+    <h2 style="font-family: var(--font-mono); font-size: 20px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Something went wrong</h2>
+    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;"><%= message %></p>
+    <a href="/prompts" class="tm-btn-primary">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
