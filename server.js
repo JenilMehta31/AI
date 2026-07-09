@@ -26,6 +26,8 @@ if (IS_PRODUCTION && !SESSION_SECRET) {
 const user = require("./routes/users.js");
 const prompts = require("./routes/prompts.js");
 
+console.log("MONGODB_URI =", process.env.MONGODB_URI);
+
 async function main() {
   await mongoose.connect(MONGO_URI);
 }
