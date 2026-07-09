@@ -46,9 +46,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     return `
                         <div class="alert alert-light border py-2 px-3 mb-2" style="font-size:14px;">
                             <div class="d-flex justify-content-between">
-                                <span>${s.phrase} — found ${s.occurrences}×</span>
+                                <span>${escapeHtml(s.phrase)} — found ${s.occurrences}×</span>
+                                ${s.tokensSaved ? `<span class="text-success">~${s.tokensSaved} tokens</span>` : ""}
                             </div>
-                            <div class="text-muted small">${s.note}</div>
+                            <div class="text-muted small">${escapeHtml(s.note || "")}</div>
                         </div>`;
                 })
                 .join("");

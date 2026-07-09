@@ -12,8 +12,10 @@ router
 router.get("/new", isLoggedIn, promptController.renderNewForm);
 
 router.post("/count", isLoggedIn, promptController.countTokensLive);
+router.post("/tokenize-chunks", isLoggedIn, promptController.tokenizeChunks);
 router.post("/analyze", isLoggedIn, promptController.analyze);
 router.post("/:id/duplicate", isLoggedIn, isOwner, wrapAsync(promptController.duplicate));
+router.get("/:id/diff", isLoggedIn, isOwner, wrapAsync(promptController.diffVersions));
 
 router
     .route("/:id")

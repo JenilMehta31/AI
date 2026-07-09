@@ -52,6 +52,14 @@
         </div>
     </div>
 
+    <!-- Token Boundary Highlight -->
+    <div class="tm-panel">
+        <div class="tm-panel-title" style="margin-bottom: 14px;">Token Boundaries</div>
+        <div class="tm-token-highlight-view" id="tokenHighlightView">
+            <span class="tm-token-highlight-empty">Start typing to see token boundaries...</span>
+        </div>
+    </div>
+
     <!-- Prompt Input Panel -->
     <div class="tm-panel">
         <form action="/prompts" method="POST" id="promptForm">
@@ -163,4 +171,5 @@
 
 <script src="/js/promptsUI.js"></script>
 <script src="/js/tokenCounter.js"></script>
+<script src="/js/tokenHighlight.js"></script>
 <script src="/js/analyze.js"></script>

@@ -5,6 +5,67 @@ function escapeRegex(str) {
     return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function splitSentences(text) {
+    return (text.match(/[^.!?\n]+[.!?\n]?/g) || [])
+        .map((s) => s.trim())
+        .filter((s) => s.length > 0);
+}
+
+function wordSet(sentence) {
+    return new Set(
+        sentence
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]/g, "")
+            .split(/\s+/)
+            .filter(Boolean)
+    );
+}
+
+function jaccardSimilarity(setA, setB) {
+    if (!setA.size && !setB.size) return 0;
+    let intersection = 0;
+    setA.forEach((w) => {
+        if (setB.has(w)) intersection++;
+    });
+    const unionSize = setA.size + setB.size - intersection;
+    return unionSize === 0 ? 0 : intersection / unionSize;
+}
+
+const DUPLICATE_SIMILARITY_THRESHOLD = 0.6;
+const MIN_WORDS_FOR_DUPLICATE_CHECK = 4;
+
+function findRepeatedInstructions(text) {
+    const sentences = splitSentences(text).filter(
+        (s) => (s.match(/\S+/g) || []).length >= MIN_WORDS_FOR_DUPLICATE_CHECK
+    );
+
+    const flagged = [];
+    const seenIndices = new Set();
+
+    for (let i = 0; i < sentences.length; i++) {
+        if (seenIndices.has(i)) continue;
+        const setA = wordSet(sentences[i]);
+
+        for (let j = i + 1; j < sentences.length; j++) {
+            if (seenIndices.has(j)) continue;
+            const setB = wordSet(sentences[j]);
+            const similarity = jaccardSimilarity(setA, setB);
+
+            if (similarity >= DUPLICATE_SIMILARITY_THRESHOLD) {
+                flagged.push({
+                    first: sentences[i],
+                    duplicate: sentences[j],
+                    similarity: Math.round(similarity * 100),
+                    tokensSaved: countTokens(sentences[j]),
+                });
+                seenIndices.add(j);
+            }
+        }
+    }
+
+    return flagged;
+}
+
 module.exports.analyzePrompt = (text) => {
     const suggestions = [];
     const lower = text.toLowerCase();
@@ -60,6 +121,19 @@ module.exports.analyzePrompt = (text) => {
             note: "Consider splitting into shorter, more direct instructions.",
         });
     }
+
+    const repeated = findRepeatedInstructions(text);
+    repeated.forEach(({ first, duplicate, similarity, tokensSaved }) => {
+        suggestions.push({
+            type: "duplicate",
+            phrase: duplicate.length > 80 ? duplicate.slice(0, 80) + "…" : duplicate,
+            note: `~${similarity}% similar to an earlier instruction: "${
+                first.length > 60 ? first.slice(0, 60) + "…" : first
+            }"`,
+            occurrences: 1,
+            tokensSaved,
+        });
+    });
 
     return suggestions;
 };

@@ -1,8 +1,9 @@
 const Prompt = require("../models/prompt.js");
 const PromptVersion = require("../models/promptVersion.js");
 const { analyzePrompt, buildOptimizedText } = require("../config/analyzePrompt.js");
-const { countTokens } = require("../config/tokenizer.js");
+const { countTokens, tokenizeToChunks } = require("../config/tokenizer.js");
 const modelRates = require("../config/modelRates.js");
+const { diffWords } = require("diff");
 
 module.exports.index = async (req, res) => {
     const prompts = await Prompt.find({ owner: req.user._id }).sort({ updatedAt: -1 });
@@ -132,10 +133,66 @@ module.exports.duplicate = async (req, res) => {
     res.redirect(`/prompts/${newPrompt._id}`);
 };
 
+module.exports.diffVersions = async (req, res) => {
+    const { id } = req.params;
+    const versions = await PromptVersion.find({ prompt: id }).sort({ versionNumber: 1 });
+
+    if (!versions.length) {
+        req.flash("error", "No versions found for this prompt");
+        return res.redirect(`/prompts/${id}`);
+    }
+
+    const requestedFrom = parseInt(req.query.from, 10);
+    const requestedTo = parseInt(req.query.to, 10);
+
+    const fromVersion =
+        versions.find((v) => v.versionNumber === requestedFrom) || versions[0];
+    const toVersion =
+        versions.find((v) => v.versionNumber === requestedTo) ||
+        versions[versions.length - 1];
+
+    const prompt = await Prompt.findById(id);
+    if (!prompt || !prompt.owner.equals(req.user._id)) {
+        req.flash("error", "Prompt not found");
+        return res.redirect("/prompts");
+    }
+
+    const changes = diffWords(fromVersion.content, toVersion.content);
+
+    const tokenCountDelta = toVersion.tokenCount - fromVersion.tokenCount;
+
+    const costComparison = modelRates.map((model) => {
+        const fromCost = (fromVersion.tokenCount / 1_000_000) * model.ratePerMillion;
+        const toCost = (toVersion.tokenCount / 1_000_000) * model.ratePerMillion;
+        return {
+            ...model,
+            fromCost,
+            toCost,
+            costDelta: toCost - fromCost,
+        };
+    });
+
+    res.render("prompts/diff.ejs", {
+        prompt,
+        versions,
+        fromVersion,
+        toVersion,
+        changes,
+        tokenCountDelta,
+        costComparison,
+    });
+};
+
 module.exports.countTokensLive = (req, res) => {
     const { content } = req.body;
     const tokenCount = countTokens(content || "");
     res.json({ tokenCount });
+};
+
+module.exports.tokenizeChunks = (req, res) => {
+    const { content } = req.body;
+    const chunks = tokenizeToChunks(content || "");
+    res.json({ chunks });
 };
 
 module.exports.analyze = (req, res) => {

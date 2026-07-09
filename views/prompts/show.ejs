@@ -118,6 +118,14 @@
                 <textarea class="tm-textarea" name="content" id="promptContent" rows="8" required><%= prompt.currentContent %></textarea>
             </div>
 
+            <!-- Token Boundary Highlight -->
+            <div class="tm-form-group">
+                <label class="tm-label">Token Boundaries</label>
+                <div class="tm-token-highlight-view" id="tokenHighlightView">
+                    <span class="tm-token-highlight-empty">Start typing to see token boundaries...</span>
+                </div>
+            </div>
+
             <!-- Submit -->
             <button type="submit" class="tm-btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
                 <i class="fas fa-save"></i> Save Changes
@@ -179,6 +187,35 @@
             <span class="tm-token-badge"><%= versions.length %> version<%= versions.length !== 1 ? "s" : "" %></span>
         </div>
 
+        <% if (versions.length > 1) { %>
+            <form action="/prompts/<%= prompt._id %>/diff" method="GET"
+                  style="display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; padding: 12px; background: var(--bg-card-alt); border-radius: var(--radius-sm);">
+                <div>
+                    <div class="tm-label" style="margin-bottom: 4px;">From version</div>
+                    <select name="from" class="tm-select" style="max-width: 140px;">
+                        <% [...versions].sort((a, b) => a.versionNumber - b.versionNumber).forEach(v => { %>
+                            <option value="<%= v.versionNumber %>" <%= v.versionNumber === versions[versions.length - 1].versionNumber ? 'selected' : '' %>>
+                                Version <%= v.versionNumber %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div>
+                    <div class="tm-label" style="margin-bottom: 4px;">To version</div>
+                    <select name="to" class="tm-select" style="max-width: 140px;">
+                        <% [...versions].sort((a, b) => a.versionNumber - b.versionNumber).forEach(v => { %>
+                            <option value="<%= v.versionNumber %>" <%= v.versionNumber === versions[0].versionNumber ? 'selected' : '' %>>
+                                Version <%= v.versionNumber %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+                <button type="submit" class="tm-btn-secondary">
+                    <i class="fas fa-code-compare"></i> Compare
+                </button>
+            </form>
+        <% } %>
+
         <div class="tm-timeline">
             <% versions.forEach((v, idx) => { %>
                 <% const prevTokens = idx < versions.length - 1 ? versions[idx + 1].tokenCount : v.tokenCount; %>
@@ -215,4 +252,5 @@
 
 <script src="/js/promptsUI.js"></script>
 <script src="/js/tokenCounter.js"></script>
+<script src="/js/tokenHighlight.js"></script>
 <script src="/js/analyze.js"></script>

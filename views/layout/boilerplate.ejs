@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Token Manager</title>
-    <meta name="description" content="Manage, analyze, and optimize your AI prompts. Track token usage, estimate costs, and save money at scale.">
+    <title>PromptLab</title>
+    <meta name="description" content="Write, analyze, and optimize your AI prompts. Track token usage, estimate costs, and save money at scale.">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,15 +27,17 @@
     <!-- Navbar -->
     <nav class="tm-navbar">
         <div class="container">
-            <a href="/prompts" class="tm-logo">
+            <a href="<%= isAuthenticated ? '/prompts' : '/' %>" class="tm-logo">
                 <i class="fas fa-microchip"></i>
-                AI Token Manager
+                PromptLab
             </a>
-            <div class="tm-nav-links">
-                <a href="/prompts" class="tm-nav-link" id="nav-dashboard">Dashboard</a>
-                <a href="/prompts/new" class="tm-nav-link" id="nav-new">New Prompt</a>
-                <a href="/logout" class="tm-nav-link" id="nav-logout">Logout</a>
-            </div>
+            <% if (isAuthenticated) { %>
+                <div class="tm-nav-links">
+                    <a href="/prompts" class="tm-nav-link" id="nav-dashboard">Dashboard</a>
+                    <a href="/prompts/new" class="tm-nav-link" id="nav-new">New Prompt</a>
+                    <a href="/logout" class="tm-nav-link" id="nav-logout">Logout</a>
+                </div>
+            <% } %>
         </div>
     </nav>
 

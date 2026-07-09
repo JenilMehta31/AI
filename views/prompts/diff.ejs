@@ -1,0 +1,87 @@
+<% layout("/layout/boilerplate") %>
+
+<div class="container" style="max-width: 780px; padding-top: 36px; padding-bottom: 60px;">
+
+    <!-- Section Label -->
+    <div class="tm-section-label">Version Diff</div>
+
+    <!-- Page Header -->
+    <div class="tm-page-header">
+        <div>
+            <h1 class="tm-page-title"><%= prompt.title %></h1>
+            <div class="tm-meta-strip">
+                <span class="tm-meta-item">
+                    <i class="fas fa-code-branch"></i>
+                    Version <%= fromVersion.versionNumber %> &rarr; Version <%= toVersion.versionNumber %>
+                </span>
+            </div>
+        </div>
+        <a href="/prompts/<%= prompt._id %>" class="tm-btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Prompt
+        </a>
+    </div>
+
+    <!-- Delta Summary -->
+    <div class="tm-panel">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+            <div>
+                <div class="tm-token-count" style="font-size: 42px;">
+                    <%= toVersion.tokenCount.toLocaleString() %>
+                </div>
+                <div class="tm-token-label" style="margin-top: 4px;">
+                    Tokens in Version <%= toVersion.versionNumber %>
+                    (from <%= fromVersion.tokenCount.toLocaleString() %> in Version <%= fromVersion.versionNumber %>)
+                </div>
+            </div>
+            <div class="tm-inline-stats">
+                <div class="tm-inline-stat">
+                    <div class="tm-inline-stat-value" style="color: <%= tokenCountDelta > 0 ? 'var(--accent-red)' : tokenCountDelta < 0 ? 'var(--accent-green)' : 'var(--text-primary)' %>;">
+                        <%= tokenCountDelta > 0 ? '+' : '' %><%= tokenCountDelta %>
+                    </div>
+                    <div class="tm-inline-stat-label">Token Delta</div>
+                </div>
+                <div class="tm-inline-stat">
+                    <div class="tm-inline-stat-value">
+                        <%= fromVersion.tokenCount ? ((tokenCountDelta / fromVersion.tokenCount) * 100).toFixed(1) : '0.0' %>%
+                    </div>
+                    <div class="tm-inline-stat-label">Relative Change</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cost Comparison -->
+    <div class="tm-panel">
+        <div class="tm-panel-title" style="margin-bottom: 14px;">Cost Impact by Model</div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            <% costComparison.forEach(model => { %>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--bg-card-alt); border-radius: var(--radius-sm);">
+                    <span style="font-size: 14px; color: var(--text-secondary);"><%= model.label %></span>
+                    <div style="display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 13px;">
+                        <span style="color: var(--text-muted);">$<%= model.fromCost.toFixed(6) %></span>
+                        <i class="fas fa-arrow-right" style="color: var(--text-muted); font-size: 11px;"></i>
+                        <span><%= '$' + model.toCost.toFixed(6) %></span>
+                        <span style="color: <%= model.costDelta > 0 ? 'var(--accent-red)' : model.costDelta < 0 ? 'var(--accent-green)' : 'var(--text-muted)' %>; min-width: 90px; text-align: right;">
+                            <%= model.costDelta > 0 ? '+' : '' %>$<%= model.costDelta.toFixed(6) %>
+                        </span>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+
+    <!-- Text Diff -->
+    <div class="tm-panel">
+        <div class="tm-panel-title" style="margin-bottom: 14px;">Content Diff</div>
+        <div class="tm-diff-view">
+            <% changes.forEach(part => { %>
+                <% if (part.added) { %><ins class="tm-diff-added"><%= part.value %></ins><% } else if (part.removed) { %><del class="tm-diff-removed"><%= part.value %></del><% } else { %><span class="tm-diff-unchanged"><%= part.value %></span><% } %>
+            <% }) %>
+        </div>
+        <div style="display: flex; gap: 16px; margin-top: 12px; font-size: 12px; color: var(--text-muted);">
+            <span><span class="tm-diff-legend-swatch tm-diff-added"></span> Added</span>
+            <span><span class="tm-diff-legend-swatch tm-diff-removed"></span> Removed</span>
+        </div>
+    </div>
+
+</div>

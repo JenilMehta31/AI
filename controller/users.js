@@ -15,7 +15,7 @@ module.exports.signUp = async (req,res) => {
                 console.log(err);
                 return next(err);
             }
-            req.flash("success" , "Welcome to AI Token Manager");
+            req.flash("success" , "Welcome to PromptLab");
             return res.redirect("/prompts");
         });
     } catch (error) {
@@ -25,7 +25,7 @@ module.exports.signUp = async (req,res) => {
 }
 
 module.exports.googleLogin = (req, res) => {
-    req.flash("success", "Welcome to AI Tokenizer!");
+    req.flash("success", "Welcome to PromptLab!");
     res.redirect("/prompts");
 };
 
