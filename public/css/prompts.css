@@ -1299,3 +1299,184 @@ body {
     margin-right: 4px;
     vertical-align: middle;
 }
+
+/* ============================================================
+   DARK MODE
+   Applied via .dark-theme class on <html>. CSS custom properties
+   cascade automatically to every descendant that already uses
+   var(--...) — this block only needs to redefine the variables
+   plus patch the handful of places that used hardcoded colors.
+   ============================================================ */
+
+html.dark-theme {
+    --bg-grid: #12181f;
+    --bg-page: #12181f;
+    --bg-card: #1a2230;
+    --bg-card-alt: #212b3b;
+    --bg-input: #1a2230;
+    --bg-input-focus: #212b3b;
+
+    --text-primary: #eef2f6;
+    --text-secondary: #b8c4d0;
+    --text-muted: #7c8a99;
+    --text-label: #9db0c2;
+
+    --border-light: #2c3849;
+    --border-card: #35435a;
+    --border-input: #3d4c63;
+
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* Accent colors stay the same in dark mode (they already have enough
+   contrast against a dark background), so no overrides needed for
+   --accent-teal, --accent-orange, --accent-blue, --accent-green,
+   --accent-red, --accent-gold. */
+
+/* ---- Targeted fixes for places that used a hardcoded light
+   background combined with a theme-aware text color, which would
+   otherwise become unreadable (light text on light background)
+   once --text-primary flips to a light color in dark mode. ---- */
+
+html.dark-theme #suggestionsBox .alert-warning {
+    background: #3a2f14;
+    border-color: #5c4a1e;
+    color: var(--text-primary);
+}
+
+html.dark-theme .tm-timeline-item:hover {
+    background: var(--bg-card-alt);
+}
+
+html.dark-theme .clickbutton {
+    background-color: var(--bg-card-alt);
+    border-color: var(--border-card);
+    color: var(--text-primary);
+}
+
+/* ---- Theme toggle button ---- */
+
+.tm-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 14px;
+}
+
+.tm-theme-toggle:hover {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+}
+
+/* ============================================================
+   DARK MODE
+   Toggled via .dark-theme class on <html>. Custom properties
+   cascade automatically to every component that uses var(--x),
+   so this block is mostly variable overrides. A few components
+   use hardcoded light colors with theme-dependent text on top
+   of them — those get explicit patches below so text stays
+   readable rather than relying on the cascade alone.
+   ============================================================ */
+
+html.dark-theme {
+    --bg-grid: #12161c;
+    --bg-page: #12161c;
+    --bg-card: #1a2029;
+    --bg-card-alt: #212834;
+    --bg-input: #1a2029;
+    --bg-input-focus: #1f2733;
+
+    --text-primary: #e8edf2;
+    --text-secondary: #a8b4c2;
+    --text-muted: #6b7688;
+    --text-label: #8b97a8;
+
+    --border-light: #2a3441;
+    --border-card: #333f4d;
+    --border-input: #3a4552;
+
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Fixes for the small number of components with hardcoded light
+   backgrounds that would otherwise clash with the (now light)
+   theme-dependent text color inherited from above. */
+html.dark-theme #suggestionsBox .alert-warning {
+    background: #2e2411;
+    border-color: #4a3a17;
+    color: var(--text-primary);
+}
+
+html.dark-theme .tm-timeline-item:hover {
+    background: #1f2733;
+}
+
+html.dark-theme .clickbutton {
+    background-color: var(--bg-card-alt);
+    border-color: var(--border-card);
+    color: var(--text-primary);
+}
+
+/* Theme toggle button */
+.tm-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-card);
+    background: var(--bg-card-alt);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 14px;
+}
+
+.tm-theme-toggle:hover {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+}
+
+/* ---------- Prompt Templates ---------- */
+.tm-template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+}
+
+.tm-template-card {
+    text-align: left;
+    padding: 12px 14px;
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tm-template-card:hover {
+    border-color: var(--accent-teal);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-1px);
+}
+
+.tm-template-card.active {
+    border-color: var(--accent-teal);
+    background: var(--bg-card);
+    box-shadow: 0 0 0 1px var(--accent-teal);
+}

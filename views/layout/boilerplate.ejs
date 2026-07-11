@@ -6,6 +6,19 @@
     <title>PromptLab</title>
     <meta name="description" content="Write, analyze, and optimize your AI prompts. Track token usage, estimate costs, and save money at scale.">
 
+    <!-- Apply saved theme before CSS loads, to avoid a flash of the wrong theme -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("promptlab-theme") === "dark") {
+                    document.documentElement.classList.add("dark-theme");
+                }
+            } catch (err) {
+                // localStorage unavailable (private browsing etc.) - default to light, harmless
+            }
+        })();
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,13 +44,18 @@
                 <i class="fas fa-microchip"></i>
                 PromptLab
             </a>
-            <% if (isAuthenticated) { %>
-                <div class="tm-nav-links">
-                    <a href="/prompts" class="tm-nav-link" id="nav-dashboard">Dashboard</a>
-                    <a href="/prompts/new" class="tm-nav-link" id="nav-new">New Prompt</a>
-                    <a href="/logout" class="tm-nav-link" id="nav-logout">Logout</a>
-                </div>
-            <% } %>
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <% if (isAuthenticated) { %>
+                    <div class="tm-nav-links">
+                        <a href="/prompts" class="tm-nav-link" id="nav-dashboard">Dashboard</a>
+                        <a href="/prompts/new" class="tm-nav-link" id="nav-new">New Prompt</a>
+                        <a href="/logout" class="tm-nav-link" id="nav-logout">Logout</a>
+                    </div>
+                <% } %>
+                <button type="button" id="themeToggleBtn" class="tm-theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -88,6 +106,26 @@
                 link.classList.add('active');
             }
         });
+
+        // Dark mode toggle
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        function updateThemeIcon() {
+            const isDark = document.documentElement.classList.contains('dark-theme');
+            themeToggleBtn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        }
+        if (themeToggleBtn) {
+            updateThemeIcon();
+            themeToggleBtn.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark-theme');
+                const isDark = document.documentElement.classList.contains('dark-theme');
+                try {
+                    localStorage.setItem('promptlab-theme', isDark ? 'dark' : 'light');
+                } catch (err) {
+                    // localStorage unavailable - toggle still works for this page view
+                }
+                updateThemeIcon();
+            });
+        }
     </script>
 </body>
 </html>

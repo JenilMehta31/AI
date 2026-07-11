@@ -60,6 +60,18 @@
         </div>
     </div>
 
+    <!-- Templates -->
+    <div class="tm-panel" style="margin-bottom: 20px;">
+        <div class="tm-panel-title" style="margin-bottom: 14px;">Start from a template</div>
+        <div class="tm-template-grid">
+            <% promptTemplates.forEach(t => { %>
+                <button type="button" class="tm-template-card" data-template-id="<%= t.id %>">
+                    <%= t.label %>
+                </button>
+            <% }) %>
+        </div>
+    </div>
+
     <!-- Prompt Input Panel -->
     <div class="tm-panel">
         <form action="/prompts" method="POST" id="promptForm">
@@ -79,13 +91,13 @@
             <!-- Title -->
             <div class="tm-form-group">
                 <label class="tm-label">Title</label>
-                <input type="text" class="tm-input" name="title" placeholder="e.g. Blog outline generator" required>
+                <input type="text" class="tm-input" name="title" id="promptTitle" placeholder="e.g. Blog outline generator" required>
             </div>
 
             <!-- Category -->
             <div class="tm-form-group">
                 <label class="tm-label">Category</label>
-                <div class="tm-category-pills">
+                <div class="tm-category-pills" id="categoryPills">
                     <label class="tm-category-pill active">
                         <input type="radio" name="category" value="general" checked> General
                     </label>
@@ -151,10 +163,16 @@
     <div class="tm-panel">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
             <span class="tm-panel-title">Efficiency Suggestions</span>
-            <button type="button" class="tm-analyze-btn" id="analyzeBtn">
-                <i class="fas fa-wand-magic-sparkles"></i> Analyze
-            </button>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" class="tm-analyze-btn" id="aiImproveBtn">
+                    <i class="fas fa-sparkles"></i> AI Improve
+                </button>
+                <button type="button" class="tm-analyze-btn" id="analyzeBtn">
+                    <i class="fas fa-wand-magic-sparkles"></i> Analyze
+                </button>
+            </div>
         </div>
+        <div id="aiImproveBox"></div>
         <div id="suggestionsBox">
             <div style="padding: 10px 14px; background: var(--bg-card-alt); border-left: 3px solid var(--accent-green); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between;">
                 <span style="font-size: 14px; color: var(--text-primary);">No obvious inefficiencies detected</span>
@@ -169,7 +187,11 @@
     </p>
 </div>
 
+<script id="promptTemplatesData" type="application/json"><%- JSON.stringify(promptTemplates) %></script>
+
 <script src="/js/promptsUI.js"></script>
 <script src="/js/tokenCounter.js"></script>
 <script src="/js/tokenHighlight.js"></script>
 <script src="/js/analyze.js"></script>
+<script src="/js/templatePicker.js"></script>
+<script src="/js/aiImprove.js"></script>

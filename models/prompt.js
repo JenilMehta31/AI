@@ -30,6 +30,15 @@ const promptSchema = new mongoose.Schema(
             type: mongoose.Schema.Types.ObjectId,
             ref: "PromptVersion",
         },
+        shareToken: {
+            type: String,
+            unique: true,
+            sparse: true, // allows many docs with no token (null) without violating uniqueness
+        },
+        isShared: {
+            type: Boolean,
+            default: false,
+        },
     },
     { timestamps: true }
 );

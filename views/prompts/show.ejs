@@ -74,6 +74,12 @@
         <button type="button" class="tm-btn-secondary" id="exportPromptBtn">
             <i class="fas fa-download"></i> Export
         </button>
+        <a href="/prompts/<%= prompt._id %>/report" class="tm-btn-secondary">
+            <i class="fas fa-file-pdf"></i> PDF Report
+        </a>
+        <button type="button" class="tm-btn-secondary" id="shareBtn" data-shared="<%= prompt.isShared ? 'true' : 'false' %>">
+            <i class="fas fa-share-nodes"></i> <%= prompt.isShared ? "Shared" : "Share" %>
+        </button>
         <form action="/prompts/<%= prompt._id %>/duplicate" method="POST" style="display: inline;">
             <button type="submit" class="tm-btn-secondary">
                 <i class="fas fa-clone"></i> Duplicate
@@ -85,6 +91,25 @@
                 <i class="fas fa-trash"></i> Delete
             </button>
         </form>
+    </div>
+
+    <!-- Share Link Panel (hidden until Share is clicked) -->
+    <div class="tm-panel" id="sharePanel" style="display: none; margin-bottom: 20px;">
+        <div class="tm-panel-title" style="margin-bottom: 10px;">Public share link</div>
+        <p style="font-size: 13px; color: var(--text-muted); margin: 0 0 12px;">
+            Anyone with this link can view this prompt's content and token/cost stats — no login required. They can't edit it or see your account.
+        </p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input type="text" id="shareLinkInput" class="tm-input" readonly style="flex: 1; min-width: 220px; font-family: var(--font-mono); font-size: 13px;">
+            <button type="button" class="tm-btn-secondary" id="copyShareLinkBtn">
+                <i class="fas fa-copy"></i> Copy
+            </button>
+            <form action="/prompts/<%= prompt._id %>/unshare" method="POST">
+                <button type="submit" class="tm-btn-secondary">
+                    <i class="fas fa-link-slash"></i> Stop sharing
+                </button>
+            </form>
+        </div>
     </div>
 
     <!-- Edit Form Panel -->
@@ -168,10 +193,16 @@
     <div class="tm-panel">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
             <span class="tm-panel-title">Efficiency Suggestions</span>
-            <button type="button" class="tm-analyze-btn" id="analyzeBtn">
-                <i class="fas fa-wand-magic-sparkles"></i> Analyze
-            </button>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" class="tm-analyze-btn" id="aiImproveBtn">
+                    <i class="fas fa-sparkles"></i> AI Improve
+                </button>
+                <button type="button" class="tm-analyze-btn" id="analyzeBtn">
+                    <i class="fas fa-wand-magic-sparkles"></i> Analyze
+                </button>
+            </div>
         </div>
+        <div id="aiImproveBox"></div>
         <div id="suggestionsBox">
             <div style="padding: 10px 14px; background: var(--bg-card-alt); border-left: 3px solid var(--accent-green); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between;">
                 <span style="font-size: 14px;">No obvious inefficiencies detected</span>
@@ -254,3 +285,5 @@
 <script src="/js/tokenCounter.js"></script>
 <script src="/js/tokenHighlight.js"></script>
 <script src="/js/analyze.js"></script>
+<script src="/js/aiImprove.js"></script>
+<script src="/js/shareLink.js"></script>
