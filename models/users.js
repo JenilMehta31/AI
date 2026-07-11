@@ -12,6 +12,14 @@ const userSchema = new mongoose.Schema({
     microsoftId:{
         type:String,
 },
+    resetOTPHash: {
+        type: String,
+        select: false, // never included in normal queries, only when explicitly requested
+    },
+    resetOTPExpires: {
+        type: Date,
+        select: false,
+    },
 });
 
 userSchema.plugin(passportLocalMongoose, {

@@ -34,6 +34,7 @@
     "gpt-tokenizer": "^3.4.0",
     "method-override": "^3.0.0",
     "mongoose": "^9.7.3",
+    "nodemailer": "^9.0.3",
     "passport": "^0.7.0",
     "passport-google-oauth20": "^2.0.0",
     "passport-local": "^1.0.0",

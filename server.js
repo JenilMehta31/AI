@@ -26,8 +26,6 @@ if (IS_PRODUCTION && !SESSION_SECRET) {
 const user = require("./routes/users.js");
 const prompts = require("./routes/prompts.js");
 
-console.log("MONGODB_URI =", process.env.MONGODB_URI);
-
 async function main() {
   await mongoose.connect(MONGO_URI);
 }
@@ -56,12 +54,24 @@ if (IS_PRODUCTION) {
   app.set("trust proxy", 1);
 }
 
+const sessionStore = MongoStore.create({
+  mongoUrl: MONGO_URI,
+  touchAfter: 24 * 3600, // only rewrite session doc once/day if unchanged, reduces write load
+});
+
+sessionStore.on("error", (err) => {
+  console.error("Session store error:", err.message);
+});
+
+console.log(process.env.EMAIL_USER);
+console.log(process.env.EMAIL_PASS ? "PASS FOUND" : "PASS MISSING");
+
 app.use(
   session({
     secret: SESSION_SECRET || "dev-only-insecure-secret",
     resave: false,
-    saveUninitialized: true,
-    store: MongoStore.create({ mongoUrl: MONGO_URI }),
+    saveUninitialized: false,
+    store: sessionStore,
     cookie: {
       secure: IS_PRODUCTION,
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
@@ -94,6 +104,20 @@ app.use("/prompts", prompts);
 app.use((err, req, res, next) => {
   let { statusCode = 500, message = "Something went wrong" } = err;
   res.status(statusCode).render("layout/error.ejs", { message });
+});
+
+// Last-resort safety net: if something crashes the process unexpectedly
+// (e.g. the DB drops mid-run and a dependent library mishandles it), log
+// clearly and exit so a process manager can restart cleanly, instead of
+// leaving a cryptic stack trace as the only clue.
+process.on("uncaughtException", (err) => {
+  console.error("Uncaught exception, shutting down:", err);
+  process.exit(1);
+});
+
+process.on("unhandledRejection", (reason) => {
+  console.error("Unhandled promise rejection, shutting down:", reason);
+  process.exit(1);
 });
 
 app.listen(PORT, () => {

@@ -49,6 +49,16 @@ router
         userController.login
     );
 
+router
+    .route("/forgot-password")
+    .get(userController.forgotPasswordPage)
+    .post(wrapAsync(userController.forgotPassword));
+
+router
+    .route("/reset-password")
+    .get(userController.resetPasswordPage)
+    .post(wrapAsync(userController.resetPassword));
+
 router.get("/logout", wrapAsync(userController.logout));
 
 module.exports = router;
